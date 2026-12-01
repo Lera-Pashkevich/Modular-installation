@@ -3,84 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проект: Автоматическая модульная зондовая установка</title>
+    <title>Автоматическая модульная зондовая установка</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        /* Базовые стили */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f4f7f6; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Главный экран (Hero) */
+        .hero {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            color: #333;
-        }
-        .card {
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
-            max-width: 800px;
-            width: 100%;
-            padding: 60px 50px;
+            color: #fff;
+            padding: 100px 20px;
             text-align: center;
         }
-        .badge {
-            display: inline-block;
-            background: #e8f0fe;
-            color: #1e3c72;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 8px 20px;
-            border-radius: 50px;
-            margin-bottom: 30px;
-        }
-        h1 {
-            font-size: 32px;
-            line-height: 1.3;
-            color: #1e3c72;
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
-        .divider {
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(90deg, #1e3c72, #2a5298);
-            margin: 0 auto 30px;
-            border-radius: 2px;
-        }
-        p {
-            font-size: 18px;
-            line-height: 1.7;
-            color: #555;
-        }
-        @media (max-width: 600px) {
-            .card {
-                padding: 40px 25px;
-            }
-            h1 {
-                font-size: 24px;
-            }
-            p {
-                font-size: 16px;
-            }
+        .hero h1 { font-size: 2.5em; margin-bottom: 20px; line-height: 1.3; }
+        .hero .subtitle { font-size: 1.2em; margin-bottom: 30px; opacity: 0.9; }
+        .hero .key-phrase { font-size: 1.8em; font-weight: bold; color: #ffd700; margin-bottom: 40px; }
+        
+        .contact-block { background: rgba(255,255,255,0.1); display: inline-block; padding: 20px 40px; border-radius: 10px; }
+        .contact-block p { font-size: 1.2em; margin-bottom: 10px; }
+        .contact-block .contact-links { font-size: 1.1em; margin-top: 10px; }
+        .contact-block a { color: #fff; text-decoration: none; margin: 0 10px; border-bottom: 1px dashed #fff; }
+
+        /* Секции */
+        section { padding: 60px 0; }
+        h2 { text-align: center; font-size: 2em; color: #1e3c72; margin-bottom: 40px; }
+        
+        /* Статус проекта */
+        .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .status-box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .status-box h3 { color: #2a5298; margin-bottom: 20px; border-bottom: 2px solid #e8f0fe; padding-bottom: 10px; }
+        .status-box ul { list-style: none; }
+        .status-box li { margin-bottom: 15px; display: flex; align-items: flex-start; }
+        .status-box li::before { content: "•"; color: #2a5298; font-weight: bold; margin-right: 10px; font-size: 1.5em; line-height: 1; }
+        .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .media-grid img, .media-grid video { width: 100%; border-radius: 8px; border: 1px solid #ddd; }
+        .media-grid .full-width { grid-column: span 2; }
+
+        /* Техническая новизна */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .feature-card { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid #2a5298; }
+        .feature-card h3 { margin-bottom: 15px; color: #1e3c72; }
+        .feature-card p { color: #555; }
+
+        /* Экономика */
+        .economics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .econ-item { background: #fff; padding: 30px 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .econ-item .value { font-size: 1.8em; font-weight: bold; color: #2a5298; margin-bottom: 10px; }
+        .econ-item .label { color: #666; font-size: 1em; }
+
+        /* Команда */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+        .team-member img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid #2a5298; margin-bottom: 15px; }
+        .team-member h4 { color: #1e3c72; margin-bottom: 5px; }
+        .team-member p { color: #555; font-size: 0.9em; }
+
+        /* Смета */
+        .table-container { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); padding: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+        th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
+        th { background-color: #1e3c72; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .total-row { background-color: #d1e7dd; font-weight: bold; }
+        .grand-total { background-color: #1e3c72; color: white; font-weight: bold; font-size: 1.1em; }
+
+        /* Подвал */
+        footer { background: #1a2a44; color: #fff; text-align: center; padding: 30px 20px; }
+        footer a { color: #ffd700; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .status-grid { grid-template-columns: 1fr; }
+            .media-grid { grid-template-columns: 1fr; }
+            .media-grid .full-width { grid-column: span 1; }
+            .hero h1 { font-size: 1.8em; }
         }
     </style>
 </head>
 <body>
-    <div class="card">
-        <span class="badge">Проект</span>
-        <h1>Автоматическая модульная зондовая установка для измерения параметров интегральных схем !!!!</h1>
-        <div class="divider"></div>
-        <p>Данные о проекте будут доступны по этой ссылке.</p>
-    </div>
+
+    <!-- 1. Главный экран -->
+    <header class="hero">
+        <div class="container">
+            <h1>Автоматическая модульная установка для измерения параметров интегральных схем</h1>
+            <p class="subtitle">Доступное импортозамещающее решение для исследовательских задач и прототипирования</p>
+            <p class="key-phrase">Делаем измерения доступными</p>
+            
+            <div class="contact-block">
+                <p><strong>Контактное лицо:</strong> Пашкевич Валерия Эдуардовна</p>
+                <div class="contact-links">
+                    <a href="https://t.me/твой_телеграм" target="_blank">Telegram</a> | 
+                    <a href="mailto:pashkevitch.lera@gmail.com">Email</a> | 
+                    <a href="tel:+375292258161">+375 29 225-81-61</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Статус проекта -->
+    <section id="status" class="container">
+        <h2>Текущее состояние проекта</h2>
+        <div class="status-grid">
+            <!-- Сделано -->
+            <div class="status-box">
+                <h3>✅ Сделано</h3>
+                <ul>
+                    <li>Разработана 3D-модель установки в SolidWorks.</li>
+                    <li>Напечатаны механические компоненты и микропозиционеры.</li>
+                    <li>Написан блок детекции контактных площадок на OpenCV.</li>
+                    <li>Готова сетевая часть ПО.</li>
+                </ul>
+                <div class="media-grid">
+                    <img src="images/3d-model.png" alt="3D-модель установки">
+                    <img src="images/printed-parts.jpg" alt="Напечатанные детали">
+                    <img src="images/opencv-detection.png" alt="Детекция контактных площадок" class="full-width">
+                    <video controls class="full-width">
+                        <source src="videos/network-demo.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+            </div>
+            
+            <!-- В работе -->
+            <div class="status-box">
+                <h3>🚧 В работе (План на декабрь)</h3>
+                <ul>
+                    <li>Сборка механики (разметка и сверление основания).</li>
+                    <li>Доработка оптической части.</li>
+                    <li>Определение расстояния от зонда до контактной площадки по изображению.</li>
+                    <li>Печать шкалы энкодера.</li>
+                    <li><strong>Цель:</strong> Собрать работающий демонстратор к 15 декабря.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Техническая новизна -->
+    <section id="features" class="container" style="background-color: #e8f0fe; padding: 60px 20px; border-radius: 20px;">
+        <h2>Техническая новизна</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Собственный оптический энкодер</h3>
+                <p>Разработан с нуля. Разрешение 0,8 мкм. Замена импортным аналогам стоимостью от $500.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Собственное ПО с ИИ</h3>
+                <p>Автоматическое распознавание контактных площадок с помощью OpenCV и нейросетей.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Собственные микропозиционеры</h3>
+                <p>Разработаны для точного наведения зондов на контакты интегральных схем.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Открытая модульность</h3>
+                <p>Возможность самостоятельного добавления модулей (термостолики, зонды) без вызова специалиста.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Экономика и Инвестиции -->
+    <section id="economics" class="container">
+        <h2>Экономика и Инвестиции</h2>
+        <div class="economics-grid">
+            <div class="econ-item">
+                <div class="value">30 000 BYN</div>
+                <div class="label">Цена базовой установки</div>
+            </div>
+            <div class="econ-item">
+                <div class="value">13 000 BYN</div>
+                <div class="label">Себестоимость</div>
+            </div>
+            <div class="econ-item">
+                <div class="value">571 БВ + 40 000 BYN</div>
+                <div class="label">Потребность в инвестициях (1 этап)</div>
+            </div>
+            <div class="econ-item">
+                <div class="value">~2 года</div>
+                <div class="label">Срок окупаемости</div>
+            </div>
+            <div class="econ-item" style="grid-column: span 2;">
+                <div class="value">15–30 организаций</div>
+                <div class="label">Рынок в РБ + экспорт</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Команда -->
+    <section id="team" class="container">
+        <h2>О команде</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="images/team-roma.jpg" alt="Рома">
+                <h4>Рома</h4>
+                <p>Разработчик программного обеспечения</p>
+            </div>
+            <div class="team-member">
+                <img src="images/team-lera.jpg" alt="Лера">
+                <h4>Лера</h4>
+                <p>Руководитель проекта. Разработчик оптического энкодера</p>
+            </div>
+            <div class="team-member">
+                <img src="images/team-sasha.jpg" alt="Саша">
+                <h4>Саша</h4>
+                <p>3D-моделирование механики, сборка прототипа</p>
+            </div>
+            <div class="team-member">
+                <img src="images/team-yura.jpg" alt="Юра">
+                <h4>Юра</h4>
+                <p>Разработчик системы управления и микропозиционеров</p>
+            </div>
+            <div class="team-member">
+                <img src="images/team-grisha.jpg" alt="Гриша">
+                <h4>Гриша</h4>
+                <p>Разработчик оптической системы</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Смета проекта -->
+    <section id="budget" class="container" style="background-color: #fff; padding: 60px 20px; border-radius: 20px; margin-bottom: 40px;">
+        <h2>Смета прототипа</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Блок</th>
+                        <th>Комплектующие</th>
+                        <th>Стоимость за ед. (BYN)</th>
+                        <th>Кол-во</th>
+                        <th>Стоимость (BYN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Механика -->
+                    <tr style="background-color: #e8f0fe; font-weight: bold;"><td colspan="5">1. Механика (X, Y, Z, Theta)</td></tr>
+                    <tr><td></td><td>Направляющая Hiwin HGR25 (рельс)</td><td>200</td><td>4</td><td>800</td></tr>
+                    <tr><td></td><td>Каретка HGH25-01CA (BLOCCO 25MM)</td><td>200</td><td>4</td><td>800</td></tr>
+                    <tr><td></td><td>ШВП SFU1204 (винт + гайка)</td><td>400</td><td>3</td><td>1200</td></tr>
+                    <tr><td></td><td>Двигатель NEMA 17 с подставкой</td><td>100</td><td>4</td><td>400</td></tr>
+                    <tr><td></td><td>Опора подшипника UCF201</td><td>70</td><td>2</td><td>140</td></tr>
+                    <tr><td></td><td>Муфта, крепёж</td><td>50</td><td>2</td><td>100</td></tr>
+                    <tr><td></td><td>Основание гранитное</td><td>150</td><td>1</td><td>150</td></tr>
+                    <tr><td></td><td>Столик гранитный + металлическая пластина</td><td>200</td><td>1</td><td>200</td></tr>
+                    <tr><td></td><td>Вал, подшипники</td><td>70</td><td>4</td><td>280</td></tr>
+                    <tr><td></td><td>Червячная передача</td><td>150</td><td>2</td><td>300</td></tr>
+                    <tr><td></td><td>Линейные подшипники скольжения</td><td>60</td><td>4</td><td>240</td></tr>
+                    <tr><td></td><td>Червячный винт</td><td>150</td><td>1</td><td>150</td></tr>
+                    <tr><td></td><td>Подшипник (упорный/радиальный)</td><td>100</td><td>2</td><td>200</td></tr>
+                    <tr><td></td><td>Шкив с червячным винтом</td><td>200</td><td>1</td><td>200</td></tr>
+                    <tr class="total-row"><td colspan="4">Итого по механике</td><td>5160</td></tr>
+
+                    <!-- Оптика -->
+                    <tr style="background-color: #e8f0fe; font-weight: bold;"><td colspan="5">2. Оптика</td></tr>
+                    <tr><td></td><td>Камера</td><td>100</td><td>1</td><td>100</td></tr>
+                    <tr><td></td><td>Объектив C/CS-mount (фокус ~25 мм)</td><td>500</td><td>1</td><td>500</td></tr>
+                    <tr><td></td><td>Комплектующие для драйвера подсветки</td><td>15</td><td>1</td><td>15</td></tr>
+                    <tr><td></td><td>Комплектующие для подсветки</td><td>20</td><td>1</td><td>20</td></tr>
+                    <tr class="total-row"><td colspan="4">Итого по оптике</td><td>635</td></tr>
+
+                    <!-- Энкодер -->
+                    <tr style="background-color: #e8f0fe; font-weight: bold;"><td colspan="5">3. Энкодер (собственная разработка)</td></tr>
+                    <tr><td></td><td>Стекло + фотовывод шкалы</td><td>200</td><td>1</td><td>200</td></tr>
+                    <tr><td></td><td>Комплектующие для считывающей головки</td><td>20</td><td>1</td><td>20</td></tr>
+                    <tr><td></td><td>Держатели шкалы</td><td>30</td><td>1</td><td>30</td></tr>
+                    <tr class="total-row"><td colspan="4">Итого по энкодеру</td><td>250</td></tr>
+
+                    <!-- Система управления -->
+                    <tr style="background-color: #e8f0fe; font-weight: bold;"><td colspan="5">4. Система управления</td></tr>
+                    <tr><td></td><td>Orange Pi (или аналог)/ПК</td><td>2500</td><td>1</td><td>2500</td></tr>
+                    <tr><td></td><td>Контроллеры для управления микропозиционерами/двигателями</td><td>15</td><td>8</td><td>120</td></tr>
+                    <tr><td></td><td>Комплектующие для драйвера двигателя NEMA 17</td><td>10</td><td>4</td><td>40</td></tr>
+                    <tr><td></td><td>Блок питания 12В</td><td>100</td><td>1</td><td>100</td></tr>
+                    <tr><td></td><td>Провода, разъёмы, кабель-каналы</td><td>50</td><td>1</td><td>50</td></tr>
+                    <tr><td></td><td>Концевые выключатели, датчики давления</td><td>2</td><td>25</td><td>50</td></tr>
+                    <tr class="total-row"><td colspan="4">Итого по системе управления</td><td>2860</td></tr>
+                </tbody>
+                <tfoot>
+                    <tr class="grand-total">
+                        <td colspan="4">ИТОГО ПО ВСЕМ БЛОКАМ</td>
+                        <td>8905 BYN</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.9em; color: #666; text-align: center;">
+            * Данная смета отражает стоимость «голого железа» для сборки первого прототипа. В сумму не включены: заработная плата команде, инструменты, резерв на непредвиденные расходы.
+        </p>
+    </section>
+
+    <!-- 7. Подвал (Контакты) -->
+    <footer>
+        <div class="container">
+            <p>Пашкевич Валерия Эдуардовна</p>
+            <p style="margin-top: 10px;">
+                <a href="https://t.me/твой_телеграм" target="_blank">Telegram</a> | 
+                <a href="mailto:pashkevitch.lera@gmail.com">pashkevitch.lera@gmail.com</a> | 
+                <a href="tel:+375292258161">+375 29 225-81-61</a>
+            </p>
+            <p style="margin-top: 20px; font-size: 0.8em; opacity: 0.7;">© 2026 Проект «Автоматическая модульная зондовая установка»</p>
+        </div>
+    </footer>
+
 </body>
-
 </html>
-
