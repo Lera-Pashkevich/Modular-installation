@@ -38,9 +38,11 @@
         .status-box ul { list-style: none; }
         .status-box li { margin-bottom: 15px; display: flex; align-items: flex-start; }
         .status-box li::before { content: "•"; color: #2a5298; font-weight: bold; margin-right: 10px; font-size: 1.5em; line-height: 1; }
+        
         .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
         .media-grid img, .media-grid video { width: 100%; border-radius: 8px; border: 1px solid #ddd; }
         .media-grid .full-width { grid-column: span 2; }
+        .media-grid .small { grid-column: span 1; }
 
         /* Техническая новизна */
         .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
@@ -66,7 +68,9 @@
         th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; }
         th { background-color: #1e3c72; color: white; }
         tr:nth-child(even) { background-color: #f9f9f9; }
-        .total-row { background-color: #d1e7dd; font-weight: bold; }
+        
+        /* Зелёные итоги */
+        .total-row { background-color: #d1e7dd !important; font-weight: bold; color: #0f5132; }
         .grand-total { background-color: #1e3c72; color: white; font-weight: bold; font-size: 1.1em; }
 
         /* Подвал */
@@ -76,7 +80,7 @@
         @media (max-width: 768px) {
             .status-grid { grid-template-columns: 1fr; }
             .media-grid { grid-template-columns: 1fr; }
-            .media-grid .full-width { grid-column: span 1; }
+            .media-grid .full-width, .media-grid .small { grid-column: span 1; }
             .hero h1 { font-size: 1.8em; }
         }
     </style>
@@ -110,13 +114,17 @@
                 <h3>✅ Сделано</h3>
                 <ul>
                     <li>Разработана 3D-модель установки в SolidWorks.</li>
-                    <li>Напечатаны механические компоненты и микропозиционеры.</li>
+                    <li>Разработана 3D-модель микропозиционеров.</li>
+                    <li>Напечатаны механические компоненты.</li>
+                    <li>Разработан тестовый шаблон энкодера.</li>
                     <li>Написан блок детекции контактных площадок на OpenCV.</li>
                     <li>Готова сетевая часть ПО.</li>
                 </ul>
                 <div class="media-grid">
-                    <img src="images/3d-model.jpg" alt="3D-модель установки">
-                    <img src="images/printed-parts.jpg" alt="Напечатанные детали">
+                    <img src="images/3d-model.jpg" alt="3D-модель установки" class="small">
+                    <img src="images/printed-parts.jpg" alt="Напечатанные детали" class="small">
+                    <img src="images/micro-positioner.jpg" alt="3D-модель микропозиционера" class="small">
+                    <img src="images/encoder-scale.jpg" alt="Шаблон энкодера" class="small">
                     <img src="images/opencv-detection.jpg" alt="Детекция контактных площадок" class="full-width">
                     <video controls class="full-width">
                         <source src="videos/network-demo.mp4" type="video/mp4">
@@ -133,7 +141,10 @@
                     <li>Доработка оптической части.</li>
                     <li>Определение расстояния от зонда до контактной площадки по изображению.</li>
                     <li>Печать шкалы энкодера.</li>
-                    <li><strong>Цель:</strong> Собрать работающий демонстратор к 15 декабря.</li>
+                    <li style="display: flex; align-items: flex-start;">
+                        <span style="font-weight: bold; margin-right: 5px;">Цель:</span> 
+                        <span>собрать работающий демонстратор до конца декабря.</span>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -145,11 +156,11 @@
         <div class="features-grid">
             <div class="feature-card">
                 <h3>Собственный оптический энкодер</h3>
-                <p>Разработан с нуля. Разрешение 0,8 мкм. Замена импортным аналогам стоимостью от $500.</p>
+                <p>Разработан с нуля. Разрешение 0,8 мкм. Замена импортным аналогам.</p>
             </div>
             <div class="feature-card">
                 <h3>Собственное ПО с ИИ</h3>
-                <p>Автоматическое распознавание контактных площадок с помощью OpenCV и нейросетей.</p>
+                <p>Автоматическое распознавание контактных площадок с помощью OpenCV и локальной нейросетевой модели.</p>
             </div>
             <div class="feature-card">
                 <h3>Собственные микропозиционеры</h3>
